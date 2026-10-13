@@ -14,6 +14,7 @@ import {
   Faq,
   FinalCta,
 } from '@/components/home/ShowcaseSections';
+import StickyCtaBar from '@/components/home/StickyCtaBar';
 
 /** Home page. */
 const AppLayout: React.FC = () => {
@@ -30,15 +31,16 @@ const AppLayout: React.FC = () => {
       <ProcessRail />
       <GreenAI />
       <ArchitectDemo />
+      <Testimonials />
       <FeaturedWork />
       <StackMarquee />
       <SecurityTrust />
       <ImpactTabs />
-      <Testimonials />
 
       <InsightsPreview />
       <Faq />
       <FinalCta />
+      <StickyCtaBar />
     </>
   );
 };

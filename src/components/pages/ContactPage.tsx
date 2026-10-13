@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   Check,
@@ -48,6 +49,12 @@ const CALL_AGENDA = [
 ];
 
 const ContactPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const initialObjective = searchParams.get('objective');
+  const initialService = searchParams.get('service');
+  const initialTimeline = searchParams.get('timeline');
+  const initialResidency = searchParams.get('residency');
+
   const [form, setForm] = useState({
     name: '',
     company: '',
@@ -56,6 +63,22 @@ const ContactPage: React.FC = () => {
     budget: BUDGETS[1],
     message: '',
   });
+
+  useEffect(() => {
+    if (initialObjective || initialService) {
+      setForm((prev) => ({
+        ...prev,
+        projectType: 'AI / ML engineering',
+        message:
+          prev.message ||
+          `I would like to book a Discovery Sprint for our project: ${
+            initialObjective || 'AI Engineering'
+          }${initialTimeline ? ` (Target timeline: ${initialTimeline})` : ''}${
+            initialResidency ? ` with ${initialResidency} data residency.` : '.'
+          }`,
+      }));
+    }
+  }, [initialObjective, initialService, initialTimeline, initialResidency]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [error, setError] = useState('');
   const [fallbackLink, setFallbackLink] = useState('');

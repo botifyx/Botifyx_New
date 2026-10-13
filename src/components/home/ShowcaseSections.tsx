@@ -20,6 +20,7 @@ import { CaseCard, ArticleCard } from '@/components/Cards';
 import { CASES, TECH_STACK, SECURITY, TESTIMONIALS, FAQS, CONTACT } from '@/lib/site';
 import { ARTICLES } from '@/lib/articles';
 import { cn } from '@/lib/utils';
+import EngagementCalculator from '@/components/home/EngagementCalculator';
 
 /* -------------------------------- case studies ----------------------------- */
 
@@ -282,9 +283,14 @@ export const Faq: React.FC = () => {
                       }}
                     >
                       <div className="overflow-hidden">
-                        <p className="pb-6 pr-8 text-[14.5px] leading-relaxed text-ink-muted">
+                        <p className={cn('pr-8 text-[14.5px] leading-relaxed text-ink-muted', i === 0 ? 'pb-4' : 'pb-6')}>
                           {faq.a}
                         </p>
+                        {i === 0 && (
+                          <div className="pb-6 pt-1">
+                            <EngagementCalculator />
+                          </div>
+                        )}
                       </div>
                     </div>
                   </li>
@@ -301,7 +307,7 @@ export const Faq: React.FC = () => {
 /* --------------------------------- final cta ------------------------------- */
 
 export const FinalCta: React.FC = () => (
-  <section className="relative overflow-hidden py-24 sm:py-32">
+  <section id="final-cta" className="relative overflow-hidden py-24 sm:py-32">
     <div className="container-x">
       <Reveal>
         <div

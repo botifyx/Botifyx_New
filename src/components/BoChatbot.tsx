@@ -182,7 +182,7 @@ Ask me anything about our **Green AI**, **Carbon Footprint Auditing**, **Service
   return (
     <>
       {/* Floating Chat Trigger Button */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-6 right-6 z-50 transition-all duration-300 [body.has-sticky-bar_&]:bottom-16 sm:[body.has-sticky-bar_&]:bottom-16">
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}

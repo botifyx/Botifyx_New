@@ -328,30 +328,34 @@ const Hero: React.FC = () => (
 
           <Reveal delay={120}>
             <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-muted sm:text-[18px]">
-              BotifyX designs, builds, and scales AI-native digital platforms — embedding
-              intelligence at the core of your business for secure hyper-growth and an
-              industry-leading low-carbon footprint.
+              Shipping AI into production shouldn't mean risking quality drift or runaway
+              inference costs. We engineer resilient, AI-native platforms that embed
+              reliable intelligence into your business for secure, sustainable hyper-growth.
             </p>
           </Reveal>
 
           <Reveal delay={220}>
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div id="hero-cta-group" className="mt-8 flex flex-wrap items-center gap-3.5">
               <MagneticButton
                 to="/contact"
-                ariaLabel="Start a project with BotifyX"
-                onClick={() => window.supercool?.track('cta_click', { location: 'hero', label: 'start_a_project' })}
+                ariaLabel="Book a free architecture review with BotifyX"
+                onClick={() => window.supercool?.track('cta_click', { location: 'hero', label: 'book_architecture_review' })}
               >
-                Start a Project
+                Book a Free Architecture Review
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </MagneticButton>
               <MagneticButton
-                to="/work"
+                to="#work"
                 variant="ghost"
-                ariaLabel="See BotifyX case studies"
-                onClick={() => window.supercool?.track('cta_click', { location: 'hero', label: 'see_our_work' })}
+                ariaLabel="See results in 3 case studies"
+                onClick={() => {
+                  window.supercool?.track('cta_click', { location: 'hero', label: 'see_case_studies' });
+                  const el = document.getElementById('work');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
               >
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                Explore Our Work
+                See Results in 3 Case Studies
               </MagneticButton>
             </div>
           </Reveal>
