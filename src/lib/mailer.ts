@@ -1,4 +1,3 @@
-import { db } from '@/lib/db';
 import { CONTACT } from '@/lib/site';
 
 export interface ProjectEnquiryData {
@@ -166,6 +165,7 @@ export async function sendProjectEnquiry(data: ProjectEnquiryData): Promise<Mail
 
   // 3. Best-effort background CRM database logging (non-blocking)
   try {
+    const { db } = await import('@/lib/db');
     void db.rpc('crm_submit_contact', {
       p_email: cleanEmail,
       p_name: cleanName,
@@ -311,6 +311,7 @@ export async function sendNewsletterSubscription(data: NewsletterSubscriptionDat
 
   // Best-effort background CRM database logging (non-blocking)
   try {
+    const { db } = await import('@/lib/db');
     void db.rpc('crm_submit_contact', {
       p_email: cleanEmail,
       p_name: null,

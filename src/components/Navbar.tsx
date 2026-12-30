@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Sun, Moon, Command, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '@/components/theme-provider';
-import CommandPalette from '@/components/CommandPalette';
 import { MagneticButton } from '@/components/ui-kit';
 import { NAV_LINKS } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import BotifyXLogo from '@/components/BotifyXLogo';
+
+const CommandPalette = lazy(() => import('@/components/CommandPalette'));
 
 const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -238,7 +239,11 @@ const Navbar: React.FC = () => {
         </div>
       </div>
 
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      {paletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+        </Suspense>
+      )}
     </>
   );
 };

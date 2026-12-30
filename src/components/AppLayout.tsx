@@ -1,20 +1,32 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import Seo from '@/components/Seo';
 import Hero from '@/components/home/Hero';
 import { StatsStrip, ServicesGrid, ProcessRail, GreenAI } from '@/components/home/CoreSections';
-import ArchitectDemo from '@/components/home/ArchitectDemo';
-import ImpactTabs from '@/components/home/ImpactTabs';
 
-import {
-  FeaturedWork,
-  StackMarquee,
-  SecurityTrust,
-  Testimonials,
-  InsightsPreview,
-  Faq,
-  FinalCta,
-} from '@/components/home/ShowcaseSections';
-import StickyCtaBar from '@/components/home/StickyCtaBar';
+const ArchitectDemo = lazy(() => import('@/components/home/ArchitectDemo'));
+const ImpactTabs = lazy(() => import('@/components/home/ImpactTabs'));
+const FeaturedWork = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.FeaturedWork }))
+);
+const StackMarquee = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.StackMarquee }))
+);
+const SecurityTrust = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.SecurityTrust }))
+);
+const Testimonials = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.Testimonials }))
+);
+const InsightsPreview = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.InsightsPreview }))
+);
+const Faq = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.Faq }))
+);
+const FinalCta = lazy(() =>
+  import('@/components/home/ShowcaseSections').then((m) => ({ default: m.FinalCta }))
+);
+const StickyCtaBar = lazy(() => import('@/components/home/StickyCtaBar'));
 
 /** Home page. */
 const AppLayout: React.FC = () => {
@@ -30,17 +42,18 @@ const AppLayout: React.FC = () => {
       <ServicesGrid />
       <ProcessRail />
       <GreenAI />
-      <ArchitectDemo />
-      <Testimonials />
-      <FeaturedWork />
-      <StackMarquee />
-      <SecurityTrust />
-      <ImpactTabs />
-
-      <InsightsPreview />
-      <Faq />
-      <FinalCta />
-      <StickyCtaBar />
+      <Suspense fallback={null}>
+        <ArchitectDemo />
+        <Testimonials />
+        <FeaturedWork />
+        <StackMarquee />
+        <SecurityTrust />
+        <ImpactTabs />
+        <InsightsPreview />
+        <Faq />
+        <FinalCta />
+        <StickyCtaBar />
+      </Suspense>
     </>
   );
 };

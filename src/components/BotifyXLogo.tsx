@@ -45,6 +45,7 @@ export const BotifyXLogo: React.FC<BotifyXLogoProps> = ({
       <img
         src={logoSrc}
         alt={alt}
+        decoding="async"
         className={`object-contain transition-all duration-300 ${styleHeight ? '' : heightMap[size]}`}
         style={styleHeight ? { height: styleHeight } : undefined}
       />

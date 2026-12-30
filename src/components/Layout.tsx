@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollProgress from '@/components/ScrollProgress';
 import CustomCursor from '@/components/CustomCursor';
-import BoChatbot from '@/components/BoChatbot';
+
+const BoChatbot = lazy(() => import('@/components/BoChatbot'));
 
 /** Shared chrome for every route: progress bar, cursor, grain, nav, footer, and Bo AI chatbot. */
 const Layout: React.FC = () => {
@@ -30,7 +31,9 @@ const Layout: React.FC = () => {
       <main id="main">
         <Outlet />
       </main>
-      <BoChatbot />
+      <Suspense fallback={null}>
+        <BoChatbot />
+      </Suspense>
       <Footer />
     </div>
   );

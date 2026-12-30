@@ -192,15 +192,15 @@ const Footer: React.FC = () => {
             </ul>
             <div className="mt-5 flex gap-2.5">
               {[
-                { href: CONTACT.linkedin, Icon: Linkedin, label: 'BotifyX on LinkedIn' },
-                { href: CONTACT.whatsapp, Icon: MessageCircle, label: 'Message BotifyX on WhatsApp' },
-                { href: CONTACT.x, Icon: Twitter, label: 'BotifyX on X' },
-              ].map(({ href, Icon, label }) => (
+                { href: CONTACT.linkedin, Icon: Linkedin, label: 'BotifyX on LinkedIn', rel: 'me noreferrer noopener' },
+                { href: CONTACT.whatsapp, Icon: MessageCircle, label: 'Message BotifyX on WhatsApp', rel: 'noreferrer noopener' },
+                { href: CONTACT.x, Icon: Twitter, label: 'BotifyX on X', rel: 'me noreferrer noopener' },
+              ].map(({ href, Icon, label, rel }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
-                  rel="noreferrer noopener"
+                  rel={rel}
                   aria-label={label}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-ink-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/50 hover:text-mint-ink hover:shadow-[0_0_14px_rgba(0,255,157,0.25)]"
                 >

@@ -3,9 +3,7 @@ import { ArrowUpRight, Play } from 'lucide-react';
 import NeuralMesh from '@/components/NeuralMesh';
 import {
   MagneticButton,
-  MaskWords,
   TypedRotator,
-  Reveal,
   Eyebrow,
 } from '@/components/ui-kit';
 import { SERVICES, TRUST_MICRO } from '@/lib/site';
@@ -277,17 +275,7 @@ const ServiceConstellation: React.FC = () => {
         </div>
       </div>
 
-      {/* Keyframes */}
-      <style>{`
-        @keyframes hero-pulse {
-          0%, 100% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.15); opacity: 0.5; }
-        }
-        @keyframes hero-fadeIn {
-          from { opacity: 0; transform: translateY(6px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
+      {/* Keyframes defined in src/index.css */}
     </div>
   );
 };
@@ -310,14 +298,12 @@ const Hero: React.FC = () => (
     <div className="container-x">
       <div className="grid items-center gap-14 lg:grid-cols-[1.18fr_0.82fr]">
         <div>
-          <Reveal>
-            <Eyebrow>// AI-native frontier digital engineering</Eyebrow>
-          </Reveal>
+          <Eyebrow>// AI-native frontier digital engineering</Eyebrow>
 
           <h1 className="mt-6 font-heading text-[38px] font-extrabold leading-[1.03] tracking-tight text-ink sm:text-[56px] lg:text-[68px]">
-            <MaskWords text="We engineer platforms" />
+            We engineer platforms
             <br className="hidden sm:block" />
-            <MaskWords text="that are born" delay={240} />
+            {' '}that are born
             <span className="mt-1.5 block sm:mt-2">
               <TypedRotator
                 words={['intelligent.', 'secure.', 'sustainable.', 'measurable.']}
@@ -326,58 +312,52 @@ const Hero: React.FC = () => (
             </span>
           </h1>
 
-          <Reveal delay={120}>
-            <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-muted sm:text-[18px]">
-              Shipping AI into production shouldn't mean risking quality drift or runaway
-              inference costs. We engineer resilient, AI-native platforms that embed
-              reliable intelligence into your business for secure, sustainable hyper-growth.
-            </p>
-          </Reveal>
+          <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-muted sm:text-[18px]">
+            Shipping AI into production shouldn't mean risking quality drift or runaway
+            inference costs. We engineer resilient, AI-native platforms that embed
+            reliable intelligence into your business for secure, sustainable hyper-growth.
+          </p>
 
-          <Reveal delay={220}>
-            <div id="hero-cta-group" className="mt-8 flex flex-wrap items-center gap-3.5">
-              <MagneticButton
-                to="/contact"
-                ariaLabel="Book a free architecture review with BotifyX"
-                onClick={() => window.supercool?.track('cta_click', { location: 'hero', label: 'book_architecture_review' })}
-              >
-                Book a Free Architecture Review
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </MagneticButton>
-              <MagneticButton
-                to="#work"
-                variant="ghost"
-                ariaLabel="See results in 3 case studies"
-                onClick={() => {
-                  window.supercool?.track('cta_click', { location: 'hero', label: 'see_case_studies' });
-                  const el = document.getElementById('work');
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-              >
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                See Results in 3 Case Studies
-              </MagneticButton>
-            </div>
-          </Reveal>
+          <div id="hero-cta-group" className="mt-8 flex flex-wrap items-center gap-3.5">
+            <MagneticButton
+              to="/contact"
+              ariaLabel="Book a free architecture review with BotifyX"
+              onClick={() => window.supercool?.track('cta_click', { location: 'hero', label: 'book_architecture_review' })}
+            >
+              Book a Free Architecture Review
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+            <MagneticButton
+              to="#work"
+              variant="ghost"
+              ariaLabel="See results in 3 case studies"
+              onClick={() => {
+                window.supercool?.track('cta_click', { location: 'hero', label: 'see_case_studies' });
+                const el = document.getElementById('work');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              See Results in 3 Case Studies
+            </MagneticButton>
+          </div>
 
-          <Reveal delay={280}>
-            <ul className="mt-10 grid gap-x-6 gap-y-3 border-t border-hairline pt-6 sm:grid-cols-2">
-              {TRUST_MICRO.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint"
-                >
-                  <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-mint shadow-[0_0_8px_#00ff9d]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <ul className="mt-10 grid gap-x-6 gap-y-3 border-t border-hairline pt-6 sm:grid-cols-2">
+            {TRUST_MICRO.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-mint shadow-[0_0_8px_#00ff9d]" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <Reveal delay={160} className="flex justify-center lg:justify-end">
+        <div className="flex justify-center lg:justify-end">
           <ServiceConstellation />
-        </Reveal>
+        </div>
       </div>
     </div>
   </section>
